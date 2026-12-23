@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GEN TRUE FORMAT NUMEROLOGY & CRICKET v28</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --gold: #facc15;
+    --green: #10b981;
+    --whatsapp-bg: #dcf8c6;
+    --whatsapp-text: #111827;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 10px; max-width: 520px; margin: 0 auto; }
+  h1 { text-align: center; color: var(--gold); font-size: 16px; letter-spacing: 0.5px; margin-bottom: 10px; font-weight: 800; }
+  
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tab { flex: 1; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 4px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; line-height: 1.25; }
+  .tab.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+  
+  .section { display: none; }
+  .section.active { display: block; }
+  
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .label { font-size: 11px; color: var(--muted); margin-bottom: 4px; display: block; font-weight: 600; }
+  
+  input, select { width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 13px; outline: none; }
+  input:focus, select:focus { border-color: var(--gold); }
+  
+  .row { display: flex; gap: 8px; align-items: center; }
+  .col { flex: 1; }
+  
+  .swap-btn { background: #334155; color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 6px 10px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 16px; }
+  .swap-btn:active { transform: scale(0.95); }
+
+  .num-badge { font-size: 11px; color: #38bdf8; margin-top: 4px; font-weight: 700; text-align: center; }
+
+  /* Scoreboard Grid */
+  .sb-box { background: #0f172a; border: 1.5px solid var(--gold); border-radius: 10px; padding: 8px 6px; margin-bottom: 10px; }
+  .sb-headers { display: flex; justify-content: space-between; margin-bottom: 6px; padding: 0 6px; }
+  .sb-team-title { font-size: 12px; font-weight: 800; color: var(--gold); text-align: center; width: 47%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  
+  .sb-row { display: flex; align-items: center; margin-bottom: 6px; }
+  .sb-lbl { width: 32px; font-size: 11px; font-weight: 800; color: var(--gold); flex-shrink: 0; }
+  .sb-cells { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 3px; }
+  .sb-half { display: flex; gap: 3px; flex: 1; justify-content: space-around; }
+  
+  .sb-divider { width: 3px; height: 28px; background: var(--red); border-radius: 2px; box-shadow: 0 0 6px rgba(239, 68, 68, 0.8); margin: 0 2px; flex-shrink: 0; }
+  
+  .static-cell { flex: 1; text-align: center; font-size: 14px; font-weight: 800; color: #38bdf8; padding: 4px 0; }
+  
+  .score-inp {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 0 !important;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 6px;
+  }
+  .score-inp:focus { border-color: var(--gold); background: #0f172a; }
+  .score-inp.three-digit { font-size: 12px; }
+
+  .totals-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px solid #334155; }
+  .tot-box { text-align: center; flex: 1; }
+  .tot-lbl { font-size: 10px; color: var(--muted); font-weight: 700; }
+  .tot-val { font-size: 18px; font-weight: 900; color: var(--green); }
+  .clear-btn { background: #334155; color: #f8fafc; border: 1px solid #64748b; padding: 6px 12px; border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .clear-btn:active { background: #475569; }
+
+  .action-btns { display: flex; gap: 8px; margin-bottom: 10px; }
+  .btn-copy { flex: 1; background: var(--gold); color: #0f172a; border: none; border-radius: 8px; padding: 10px 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-wa { flex: 1; background: var(--green); color: #ffffff; border: none; border-radius: 8px; padding: 10px 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+  /* Green WhatsApp Preview Box */
+  .preview-box {
+    background: var(--whatsapp-bg);
+    color: var(--whatsapp-text);
+    border-radius: 14px;
+    padding: 14px 12px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13.5px;
+    line-height: 1.5;
+    font-weight: 700;
+    white-space: pre;
+    overflow-x: auto;
+    border: 2px solid #86efac;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .time-bar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px; }
+  .now-btn { background: #1e293b; color: var(--gold); border: 1px solid var(--gold); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+  /* Custom Team Drawer */
+  .custom-toggle { width: 100%; background: #0f172a; color: var(--gold); border: 1px dashed var(--gold); padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+  .custom-panel { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .custom-panel.open { display: block; }
+  .saved-item { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 5px 8px; border-radius: 6px; margin-top: 5px; font-size: 11px; border: 1px solid #334155; }
+  .del-btn { background: #ef4444; color: white; border: none; border-radius: 4px; padding: 2px 6px; font-size: 10px; cursor: pointer; }
+
+  /* Numerology Tabs */
+  .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
+  .res-card { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 8px 4px; }
+  .res-num { font-size: 18px; font-weight: 900; color: var(--gold); }
+  .res-sub { font-size: 10px; color: var(--muted); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; display: none; z-index: 999; }
+</style>
+</head>
+<body>
+
+<h1>GEN TRUE FORMAT NUMEROLOGY</h1>
+
+<div class="tabs">
+  <button class="tab" onclick="switchTab(0)">1. தனிநபர்<br>(DOB)</button>
+  <button class="tab" onclick="switchTab(1)">2. இருவர் &<br>மேரேஜ்</button>
+  <button class="tab active" onclick="switchTab(2)">3. கிரிக்கெட்<br>மேட்ச்</button>
+</div>
+
+<!-- TAB 1: INDIVIDUAL -->
+<div class="section" id="sec0">
+  <div class="card">
+    <label class="label">பெயர் (Name in English)</label>
+    <input type="text" id="indName" placeholder="Ex: Vasanth" oninput="calcIndividual()">
+    <div style="height:8px"></div>
+    <label class="label">பிறந்த தேதி (DOB)</label>
+    <input type="date" id="indDob" value="1985-12-22" onchange="calcIndividual()">
+    <div id="indResult" class="res-grid"></div>
+  </div>
+</div>
+
+<!-- TAB 2: COMPATIBILITY -->
+<div class="section" id="sec1">
+  <div class="card">
+    <label class="label">நபர் 1 பெயர் & பிறந்த தேதி</label>
+    <div class="row">
+      <input type="text" id="p1Name" placeholder="Person 1" oninput="calcPair()">
+      <input type="date" id="p1Dob" value="1985-12-22" onchange="calcPair()">
+    </div>
+    <div style="height:8px"></div>
+    <label class="label">நபர் 2 பெயர் & பிறந்த தேதி</label>
+    <div class="row">
+      <input type="text" id="p2Name" placeholder="Person 2" oninput="calcPair()">
+      <input type="date" id="p2Dob" value="2000-03-07" onchange="calcPair()">
+    </div>
+    <div id="pairResult" style="margin-top:10px; font-size:13px; line-height:1.6;"></div>
+  </div>
+</div>
+
+<!-- TAB 3: CRICKET MATCH -->
+<div class="section active" id="sec2">
+  <div class="card">
+    <div class="row">
+      <div class="col">
+        <label class="label">லீக் / வகை (League Filter)</label>
+        <select id="leagueFilter" onchange="populateTeamDropdowns()">
+          <option value="ALL">All Teams (அனைத்து அணிகள்)</option>
+          <option value="CUSTOM">⭐ Custom Saved Teams</option>
+          <option value="INTL">International (சர்வதேசம்)</option>
+          <option value="IPL">IPL 2027</option>
+          <option value="TNPL">TNPL (தமிழ்நாடு)</option>
+          <option value="BBL">BBL (ஆஸ்திரேலியா)</option>
+          <option value="SA20">SA20 (தென்னாப்பிரிக்கா)</option>
+          <option value="PSL">PSL (பாகிஸ்தான்)</option>
+          <option value="WOMEN">Women's International</option>
+        </select>
+      </div>
+      <div class="col">
+        <label class="label">Format (ஓவர்கள்)</label>
+        <select id="matchFormat" onchange="updateAll()">
+          <option value="T20">T20 (6-4-5-5)</option>
+          <option value="ODI">ODI (10-15-15-10)</option>
+          <option value="T10">T10 (3-2-3-2)</option>
+          <option value="HUNDRED">100-Ball (25-25-25-25)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:8px;">
+      <div class="col">
+        <label class="label">அணி 1 (Team 1)</label>
+        <select id="team1Select" onchange="onTeamSelect(1)"></select>
+      </div>
+      <button class="swap-btn" onclick="swapTeams()" title="Swap Teams">⇄</button>
+      <div class="col">
+        <label class="label">அணி 2 (Team 2)</label>
+        <select id="team2Select" onchange="onTeamSelect(2)"></select>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:8px;">
+      <div class="col">
+        <label class="label">போட்டி பெயர் (Match Title)</label>
+        <input type="text" id="matchTitle" value="IND vs SL T20" oninput="updateAll()">
+      </div>
+      <div class="col">
+        <label class="label">ஆட்டம் நடக்கும் தேதி (MD)</label>
+        <input type="date" id="matchDate" value="2026-12-22" onchange="updateAll()">
+      </div>
+    </div>
+
+    <div class="time-bar" style="margin-top:8px;">
+      <span id="liveTimeDisplay" style="color:#38bdf8; font-weight:700;">Live Time: --:--</span>
+      <button class="now-btn" onclick="refreshLiveTime()">🔄 Now</button>
+    </div>
+
+    <!-- Custom Team Add/Save Section -->
+    <button class="custom-toggle" onclick="toggleCustomPanel()">➕ புதிய அணியைச் சேர்த்து சேமிக்க (Save Custom Team)</button>
+    <div class="custom-panel" id="customPanel">
+      <div class="row">
+        <div class="col">
+          <label class="label">அணி குறியீடு (Ex: CHE)</label>
+          <input type="text" id="custCode" placeholder="Code (Ex: LKK)">
+        </div>
+        <div class="col">
+          <label class="label">கேப்டன் பெயர் (English)</label>
+          <input type="text" id="custCap" placeholder="Captain Name">
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <div class="col">
+          <label class="label">கேப்டன் பிறந்த தேதி (DOB)</label>
+          <input type="date" id="custDob" value="1995-05-15">
+        </div>
+        <div class="col">
+          <label class="label">ஜெர்சி எண்</label>
+          <input type="tel" inputmode="numeric" id="custJersey" placeholder="Ex: 7">
+        </div>
+      </div>
+      <button class="btn-wa" style="width:100%; margin-top:8px; padding:8px;" onclick="saveCustomTeam()">💾 அணியைச் சேமி (Save Team)</button>
+      <div id="savedTeamsList" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- Captains Info -->
+  <div class="row" style="margin-bottom:10px;">
+    <div class="card col" style="margin-bottom:0;">
+      <label class="label">அணி 1 கேப்டன், DOB & ஜெர்சி</label>
+      <input type="text" id="cap1Name" value="Shreyas Iyer" oninput="updateAll()">
+      <div class="row" style="margin-top:6px;">
+        <input type="date" id="cap1Dob" value="1994-12-06" onchange="updateAll()" style="flex:2;">
+        <input type="tel" inputmode="numeric" id="cap1Jersey" value="96" oninput="updateAll()" style="flex:1; text-align:center;">
+      </div>
+      <div class="num-badge" id="cap1Badge">Name: 29 | DOB: 32 | #96</div>
+    </div>
+    <div class="card col" style="margin-bottom:0;">
+      <label class="label">அணி 2 கேப்டன், DOB & ஜெர்சி</label>
+      <input type="text" id="cap2Name" value="Kusal Mendis" oninput="updateAll()">
+      <div class="row" style="margin-top:6px;">
+        <input type="date" id="cap2Dob" value="1995-02-02" onchange="updateAll()" style="flex:2;">
+        <input type="tel" inputmode="numeric" id="cap2Jersey" value="13" oninput="updateAll()" style="flex:1; text-align:center;">
+      </div>
+      <div class="num-badge" id="cap2Badge">Name: 37 | DOB: 28 | #13</div>
+    </div>
+  </div>
+
+  <!-- Scoreboard Grid -->
+  <div class="sb-box">
+    <div class="sb-headers">
+      <div class="sb-team-title" id="sbHead1">SHREYAS (#96)</div>
+      <div class="sb-team-title" id="sbHead2">KUSAL (#13)</div>
+    </div>
+
+    <div class="sb-row">
+      <div class="sb-lbl">MD</div>
+      <div class="sb-cells">
+        <div class="sb-half" id="mdRow1"></div>
+        <div class="sb-divider"></div>
+        <div class="sb-half" id="mdRow2"></div>
+      </div>
+    </div>
+
+    <div class="sb-row">
+      <div class="sb-lbl">CD</div>
+      <div class="sb-cells">
+        <div class="sb-half" id="cdRow1"></div>
+        <div class="sb-divider"></div>
+        <div class="sb-half" id="cdRow2"></div>
+      </div>
+    </div>
+
+    <div class="sb-row">
+      <div class="sb-lbl">Ov</div>
+      <div class="sb-cells">
+        <div class="sb-half" id="ovRow1"></div>
+        <div class="sb-divider"></div>
+        <div class="sb-half" id="ovRow2"></div>
+      </div>
+    </div>
+
+    <div class="sb-row">
+      <div class="sb-lbl">Rn</div>
+      <div class="sb-cells">
+        <div class="sb-half">
+          <input type="tel" inputmode="numeric" maxlength="3" class="score-inp" id="rn0" oninput="handleScoreInput(this, 0, 'rn')" onkeydown="handleBackspace(event, 0, 'rn')">
+          <input type="tel" inputmode="numeric" maxlength="3" class="score-inp" id="rn1" oninput="handleScoreInput(this, 1, 'rn')" onkeydown="handleBackspace(event, 1, 'rn')">
+          <input type="tel" inputmode="numeric" maxlength="3" class="score-inp" id="rn2" oninput="handleScoreInput(this, 2, 'rn')" onkeydown="handleBackspace(event, 2, 'rn')">
+          <input type="tel" inputmode="numeric" maxlength="3" class="score-inp" id="rn3" oninput="handleScoreInput(this, 3, 'rn')" onkeydown="handleBackspace(event, 3, 'rn')">
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-half">
+          <input type="tel" inputmode="numeric" maxlength="3" class="score-inp" id="rn4" oninput="handleScoreInput(this, 4, 'rn')" onkeydown="handleBackspace(event, 4, 'rn')">
+          <input type="tel" inputmode="numeric" maxlength="3" class="score-inp" id="rn5" oninput="handleScoreInput(this, 5, 'rn')" onkeydown="handleBackspace(event, 5, 'rn')">
+          <input type="tel" inputmode="numeric" maxlength="3" class="score-inp" id="rn6" oninput="handleScoreInput(this, 6, 'rn')" onkeydown="handleBackspace(event, 6, 'rn')">
+          <input type="tel" inputmode="numeric" maxlength="3" class="score-inp" id="rn7" oninput="handleScoreInput(this, 7, 'rn')" onkeydown="handleBackspace(event, 7, 'rn')">
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-row">
+      <div class="sb-lbl">Wts</div>
+      <div class="sb-cells">
+        <div class="sb-half">
+          <input type="tel" inputmode="numeric" maxlength="2" class="score-inp" id="wt0" oninput="handleScoreInput(this, 0, 'wt')" onkeydown="handleBackspace(event, 0, 'wt')">
+          <input type="tel" inputmode="numeric" maxlength="2" class="score-inp" id="wt1" oninput="handleScoreInput(this, 1, 'wt')" onkeydown="handleBackspace(event, 1, 'wt')">
+          <input type="tel" inputmode="numeric" maxlength="2" class="score-inp" id="wt2" oninput="handleScoreInput(this, 2, 'wt')" onkeydown="handleBackspace(event, 2, 'wt')">
+          <input type="tel" inputmode="numeric" maxlength="2" class="score-inp" id="wt3" oninput="handleScoreInput(this, 3, 'wt')" onkeydown="handleBackspace(event, 3, 'wt')">
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-half">
+          <input type="tel" inputmode="numeric" maxlength="2" class="score-inp" id="wt4" oninput="handleScoreInput(this, 4, 'wt')" onkeydown="handleBackspace(event, 4, 'wt')">
+          <input type="tel" inputmode="numeric" maxlength="2" class="score-inp" id="wt5" oninput="handleScoreInput(this, 5, 'wt')" onkeydown="handleBackspace(event, 5, 'wt')">
+          <input type="tel" inputmode="numeric" maxlength="2" class="score-inp" id="wt6" oninput="handleScoreInput(this, 6, 'wt')" onkeydown="handleBackspace(event, 6, 'wt')">
+          <input type="tel" inputmode="numeric" maxlength="2" class="score-inp" id="wt7" oninput="handleScoreInput(this, 7, 'wt')" onkeydown="handleBackspace(event, 7, 'wt')">
+        </div>
+      </div>
+    </div>
+
+    <div class="totals-row">
+      <div class="tot-box">
+        <div class="tot-lbl">TEAM 1 TOTAL</div>
+        <div class="tot-val" id="tot1">0-0</div>
+      </div>
+      <button class="clear-btn" onclick="clearScores()">Clear</button>
+      <div class="tot-box">
+        <div class="tot-lbl">TEAM 2 TOTAL</div>
+        <div class="tot-val" id="tot2">0-0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-btns">
+    <button class="btn-copy" onclick="copyScorecard()">📋 Copy ஸ்கோர் கார்டு</button>
+    <button class="btn-wa" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+  </div>
+
+  <!-- Green Preview Box -->
+  <div class="preview-box" id="scorecardPreview"></div>
+</div>
+
+<div class="toast" id="toast">நகலெடுக்கப்பட்டது! (Copied)</div>
+
+<script>
+const DEFAULT_TEAMS = [
+  // INTERNATIONAL
+  { league: "INTL", code: "IND", label: "IND - Shreyas Iyer (T20)", cap: "Shreyas Iyer", dob: "1994-12-06", jersey: "96" },
+  { league: "INTL", code: "IND", label: "IND - Suryakumar Yadav", cap: "Suryakumar Yadav", dob: "1990-09-14", jersey: "63" },
+  { league: "INTL", code: "IND", label: "IND - Shubman Gill (ODI/Test)", cap: "Shubman Gill", dob: "1999-09-08", jersey: "77" },
+  { league: "INTL", code: "SL", label: "SL - Kusal Mendis", cap: "Kusal Mendis", dob: "1995-02-02", jersey: "13" },
+  { league: "INTL", code: "SL", label: "SL - Charith Asalanka", cap: "Charith Asalanka", dob: "1997-06-29", jersey: "72" },
+  { league: "INTL", code: "SL", label: "SL - Dasun Shanaka", cap: "Dasun Shanaka", dob: "1991-09-09", jersey: "7" },
+  { league: "INTL", code: "AUS", label: "AUS - Mitchell Marsh", cap: "Mitchell Marsh", dob: "1991-10-20", jersey: "8" },
+  { league: "INTL", code: "AUS", label: "AUS - Pat Cummins", cap: "Pat Cummins", dob: "1993-05-08", jersey: "30" },
+  { league: "INTL", code: "ENG", label: "ENG - Harry Brook", cap: "Harry Brook", dob: "1999-02-22", jersey: "88" },
+  { league: "INTL", code: "ENG", label: "ENG - Jos Buttler", cap: "Jos Buttler", dob: "1990-09-08", jersey: "63" },
+  { league: "INTL", code: "SA", label: "SA - Aiden Markram", cap: "Aiden Markram", dob: "1994-10-04", jersey: "4" },
+  { league: "INTL", code: "SA", label: "SA - Temba Bavuma", cap: "Temba Bavuma", dob: "1990-05-17", jersey: "11" },
+  { league: "INTL", code: "NZ", label: "NZ - Mitchell Santner", cap: "Mitchell Santner", dob: "1992-02-05", jersey: "74" },
+  { league: "INTL", code: "NZ", label: "NZ - Tom Latham", cap: "Tom Latham", dob: "1992-04-02", jersey: "48" },
+  { league: "INTL", code: "PAK", label: "PAK - Salman Ali Agha", cap: "Salman Ali Agha", dob: "1993-11-23", jersey: "67" },
+  { league: "INTL", code: "PAK", label: "PAK - Mohammad Rizwan", cap: "Mohammad Rizwan", dob: "1992-06-01", jersey: "16" },
+  { league: "INTL", code: "WI", label: "WI - Shai Hope", cap: "Shai Hope", dob: "1993-11-10", jersey: "4" },
+  { league: "INTL", code: "WI", label: "WI - Rovman Powell", cap: "Rovman Powell", dob: "1993-07-23", jersey: "52" },
+  { league: "INTL", code: "BAN", label: "BAN - Litton Das", cap: "Litton Das", dob: "1994-10-13", jersey: "16" },
+  { league: "INTL", code: "AFG", label: "AFG - Rashid Khan", cap: "Rashid Khan", dob: "1998-09-20", jersey: "19" },
+  { league: "INTL", code: "ZIM", label: "ZIM - Sikandar Raza", cap: "Sikandar Raza", dob: "1986-04-24", jersey: "24" },
+  { league: "INTL", code: "IRE", label: "IRE - Paul Stirling", cap: "Paul Stirling", dob: "1990-09-03", jersey: "1" },
+  { league: "INTL", code: "SCO", label: "SCO - Richie Berrington", cap: "Richie Berrington", dob: "1987-04-03", jersey: "44" },
+  { league: "INTL", code: "NED", label: "NED - Scott Edwards", cap: "Scott Edwards", dob: "1996-08-23", jersey: "35" },
+  { league: "INTL", code: "USA", label: "USA - Monank Patel", cap: "Monank Patel", dob: "1993-05-01", jersey: "1" },
+  { league: "INTL", code: "NEP", label: "NEP - Rohit Paudel", cap: "Rohit Paudel", dob: "2002-09-02", jersey: "17" },
+
+  // IPL 2027
+  { league: "IPL", code: "CSK", label: "CSK - Ruturaj Gaikwad", cap: "Ruturaj Gaikwad", dob: "1997-01-31", jersey: "31" },
+  { league: "IPL", code: "MI", label: "MI - Rohit Sharma", cap: "Rohit Sharma", dob: "1987-04-30", jersey: "45" },
+  { league: "IPL", code: "MI", label: "MI - Hardik Pandya", cap: "Hardik Pandya", dob: "1993-10-11", jersey: "33" },
+  { league: "IPL", code: "RCB", label: "RCB - Rajat Patidar", cap: "Rajat Patidar", dob: "1993-06-01", jersey: "97" },
+  { league: "IPL", code: "KKR", label: "KKR - Ben Stokes", cap: "Ben Stokes", dob: "1991-06-04", jersey: "55" },
+  { league: "IPL", code: "SRH", label: "SRH - Pat Cummins", cap: "Pat Cummins", dob: "1993-05-08", jersey: "30" },
+  { league: "IPL", code: "DC", label: "DC - KL Rahul", cap: "KL Rahul", dob: "1992-04-18", jersey: "1" },
+  { league: "IPL", code: "PBKS", label: "PBKS - Shreyas Iyer", cap: "Shreyas Iyer", dob: "1994-12-06", jersey: "96" },
+  { league: "IPL", code: "RR", label: "RR - Riyan Parag", cap: "Riyan Parag", dob: "2001-11-10", jersey: "5" },
+  { league: "IPL", code: "GT", label: "GT - Shubman Gill", cap: "Shubman Gill", dob: "1999-09-08", jersey: "77" },
+  { league: "IPL", code: "LSG", label: "LSG - Nicholas Pooran", cap: "Nicholas Pooran", dob: "1995-10-02", jersey: "29" },
+
+  // TNPL
+  { league: "TNPL", code: "LKK", label: "LKK (Kovai) - Shahrukh Khan", cap: "Shahrukh Khan", dob: "1995-05-27", jersey: "35" },
+  { league: "TNPL", code: "DD", label: "DD (Dindigul) - R Ashwin", cap: "Ravichandran Ashwin", dob: "1986-09-17", jersey: "99" },
+  { league: "TNPL", code: "CSG", label: "CSG (Chepauk) - Baba Aparajith", cap: "Baba Aparajith", dob: "1994-07-08", jersey: "18" },
+  { league: "TNPL", code: "ITT", label: "ITT (Tiruppur) - Sai Kishore", cap: "R Sai Kishore", dob: "1996-11-06", jersey: "96" },
+  { league: "TNPL", code: "NRK", label: "NRK (Nellai) - Arun Karthik", cap: "Arun Karthik", dob: "1986-02-15", jersey: "12" },
+  { league: "TNPL", code: "SMP", label: "SMP (Madurai) - Hari Nishaanth", cap: "C Hari Nishaanth", dob: "1996-08-16", jersey: "27" },
+  { league: "TNPL", code: "SS", label: "SS (Salem) - Shijit Chandran", cap: "Shijit Chandran", dob: "1993-04-20", jersey: "7" },
+  { league: "TNPL", code: "TGC", label: "TGC (Trichy) - Antony Dhas", cap: "Antony Dhas", dob: "1988-02-23", jersey: "23" },
+
+  // BBL
+  { league: "BBL", code: "SCO", label: "Perth Scorchers - Ashton Turner", cap: "Ashton Turner", dob: "1993-01-25", jersey: "17" },
+  { league: "BBL", code: "SIX", label: "Sydney Sixers - Moises Henriques", cap: "Moises Henriques", dob: "1987-02-01", jersey: "21" },
+  { league: "BBL", code: "HEA", label: "Brisbane Heat - Usman Khawaja", cap: "Usman Khawaja", dob: "1986-12-18", jersey: "1" },
+  { league: "BBL", code: "THU", label: "Sydney Thunder - David Warner", cap: "David Warner", dob: "1986-10-27", jersey: "31" },
+  { league: "BBL", code: "STA", label: "Melbourne Stars - Marcus Stoinis", cap: "Marcus Stoinis", dob: "1989-08-16", jersey: "17" },
+  { league: "BBL", code: "REN", label: "Melbourne Renegades - Will Sutherland", cap: "Will Sutherland", dob: "1999-10-27", jersey: "12" },
+  { league: "BBL", code: "STR", label: "Adelaide Strikers - Matt Short", cap: "Matt Short", dob: "1995-11-08", jersey: "5" },
+  { league: "BBL", code: "HUR", label: "Hobart Hurricanes - Nathan Ellis", cap: "Nathan Ellis", dob: "1994-09-22", jersey: "12" },
+
+  // SA20
+  { league: "SA20", code: "SEC", label: "Sunrisers EC - Aiden Markram", cap: "Aiden Markram", dob: "1994-10-04", jersey: "4" },
+  { league: "SA20", code: "DSG", label: "Durban Super Giants - Keshav Maharaj", cap: "Keshav Maharaj", dob: "1990-02-07", jersey: "16" },
+  { league: "SA20", code: "JSK", label: "Joburg Super Kings - Faf du Plessis", cap: "Faf du Plessis", dob: "1984-07-13", jersey: "18" },
+  { league: "SA20", code: "PR", label: "Paarl Royals - David Miller", cap: "David Miller", dob: "1989-06-10", jersey: "10" },
+  { league: "SA20", code: "PC", label: "Pretoria Capitals - Rilee Rossouw", cap: "Rilee Rossouw", dob: "1989-10-09", jersey: "32" },
+  { league: "SA20", code: "MICT", label: "MI Cape Town - Rashid Khan", cap: "Rashid Khan", dob: "1998-09-20", jersey: "19" },
+
+  // PSL
+  { league: "PSL", code: "IU", label: "Islamabad United - Shadab Khan", cap: "Shadab Khan", dob: "1998-10-04", jersey: "7" },
+  { league: "PSL", code: "MS", label: "Multan Sultans - Mohammad Rizwan", cap: "Mohammad Rizwan", dob: "1992-06-01", jersey: "16" },
+  { league: "PSL", code: "PZ", label: "Peshawar Zalmi - Babar Azam", cap: "Babar Azam", dob: "1994-10-15", jersey: "56" },
+  { league: "PSL", code: "LQ", label: "Lahore Qalandars - Shaheen Afridi", cap: "Shaheen Afridi", dob: "2000-04-06", jersey: "10" },
+  { league: "PSL", code: "KK", label: "Karachi Kings - Shan Masood", cap: "Shan Masood", dob: "1989-10-14", jersey: "94" },
+  { league: "PSL", code: "QG", label: "Quetta Gladiators - Saud Shakeel", cap: "Saud Shakeel", dob: "1995-09-05", jersey: "59" },
+
+  // WOMEN
+  { league: "WOMEN", code: "IND-W", label: "IND-W - Harmanpreet Kaur", cap: "Harmanpreet Kaur", dob: "1989-03-08", jersey: "7" },
+  { league: "WOMEN", code: "IND-W", label: "IND-W - Smriti Mandhana", cap: "Smriti Mandhana", dob: "1996-07-18", jersey: "18" },
+  { league: "WOMEN", code: "AUS-W", label: "AUS-W - Alyssa Healy", cap: "Alyssa Healy", dob: "1990-03-24", jersey: "77" },
+  { league: "WOMEN", code: "ENG-W", label: "ENG-W - Nat Sciver-Brunt", cap: "Nat Sciver-Brunt", dob: "1992-08-20", jersey: "39" },
+  { league: "WOMEN", code: "SA-W", label: "SA-W - Laura Wolvaardt", cap: "Laura Wolvaardt", dob: "1999-04-26", jersey: "14" },
+  { league: "WOMEN", code: "NZ-W", label: "NZ-W - Sophie Devine", cap: "Sophie Devine", dob: "1989-09-01", jersey: "77" },
+  { league: "WOMEN", code: "WI-W", label: "WI-W - Hayley Matthews", cap: "Hayley Matthews", dob: "1998-03-19", jersey: "50" },
+  { league: "WOMEN", code: "SL-W", label: "SL-W - Chamari Athapaththu", cap: "Chamari Athapaththu", dob: "1990-02-09", jersey: "58" }
+];
+
+const CHALDEAN = {
+  A:1, I:1, J:1, Q:1, Y:1,
+  B:2, K:2, R:2,
+  C:3, G:3, L:3, S:3,
+  D:4, M:4, T:4,
+  E:5, H:5, N:5, X:5,
+  U:6, V:6, W:6,
+  O:7, Z:7,
+  F:8, P:8
+};
+
+let customTeams = JSON.parse(localStorage.getItem("gtf_custom_teams") || "[]");
+let liveTimeStr = "";
+let liveTimeNum = "";
+
+function reduceSingle(n) {
+  n = Math.abs(parseInt(n, 10) || 0);
+  while (n > 9) {
+    n = String(n).split("").reduce((a, b) => a + parseInt(b, 10), 0);
+  }
+  return n;
+}
+
+function getNameCompound(str) {
+  let sum = 0;
+  for (let ch of (str || "").toUpperCase()) {
+    if (CHALDEAN[ch]) sum += CHALDEAN[ch];
+  }
+  return sum;
+}
+
+function getDob4Digits(dateStr) {
+  if (!dateStr || !dateStr.includes("-")) return [0, 0, 0, 0];
+  const [y, m, d] = dateStr.split("-");
+  const d1 = reduceSingle(d);
+  const d2 = reduceSingle(m);
+  const d3 = reduceSingle(y);
+  const d4 = reduceSingle(d1 + d2 + d3);
+  return [d1, d2, d3, d4];
+}
+
+function getDobTotal(dateStr) {
+  if (!dateStr || !dateStr.includes("-")) return 0;
+  return dateStr.replace(/-/g, "").split("").reduce((a, b) => a + parseInt(b, 10), 0);
+}
+
+function formatDateDisplay(dateStr) {
+  if (!dateStr || !dateStr.includes("-")) return "00 00 0000";
+  const [y, m, d] = dateStr.split("-");
+  return `${d} ${m} ${y}`;
+}
+
+function refreshLiveTime() {
+  const now = new Date();
+  let h = now.getHours();
+  let m = now.getMinutes();
+  const ampm = h >= 12 ? "PM" : "AM";
+  const h12 = h % 12 || 12;
+  const hh = String(h12).padStart(2, "0");
+  const mm = String(m).padStart(2, "0");
+  liveTimeStr = `${hh}:${mm} ${ampm}`;
+  const comp = reduceSingle(h12) + reduceSingle(m);
+  liveTimeNum = `${comp}/${reduceSingle(comp)}`;
+  document.getElementById("liveTimeDisplay").textContent = `Live Time: ${liveTimeStr} (${liveTimeNum})`;
+  updateAll();
+}
+
+function getAllTeams() {
+  return [...customTeams.map(t => ({ ...t, league: "CUSTOM" })), ...DEFAULT_TEAMS];
+}
+
+function populateTeamDropdowns() {
+  const filter = document.getElementById("leagueFilter").value;
+  const all = getAllTeams();
+  const filtered = filter === "ALL" ? all : all.filter(t => t.league === filter);
+  const list = filtered.length ? filtered : all;
+
+  const s1 = document.getElementById("team1Select");
+  const s2 = document.getElementById("team2Select");
+  const prev1 = s1.value;
+  const prev2 = s2.value;
+
+  s1.innerHTML = "";
+  s2.innerHTML = "";
+
+  list.forEach((t, idx) => {
+    const opt1 = document.createElement("option");
+    opt1.value = JSON.stringify(t);
+    opt1.textContent = t.label;
+    s1.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = JSON.stringify(t);
+    opt2.textContent = t.label;
+    s2.appendChild(opt2);
+  });
+
+  if (prev1 && [...s1.options].some(o => o.value === prev1)) s1.value = prev1;
+  else if (list.length > 0) s1.selectedIndex = 0;
+
+  if (prev2 && [...s2.options].some(o => o.value === prev2)) s2.value = prev2;
+  else if (list.length > 3) s2.selectedIndex = 3;
+  else if (list.length > 1) s2.selectedIndex = 1;
+}
+
+function onTeamSelect(teamNum) {
+  const sel = document.getElementById(teamNum === 1 ? "team1Select" : "team2Select");
+  if (!sel.value) return;
+  const data = JSON.parse(sel.value);
+  document.getElementById(`cap${teamNum}Name`).value = data.cap;
+  document.getElementById(`cap${teamNum}Dob`).value = data.dob;
+  document.getElementById(`cap${teamNum}Jersey`).value = data.jersey;
+
+  const t1 = JSON.parse(document.getElementById("team1Select").value || "{}");
+  const t2 = JSON.parse(document.getElementById("team2Select").value || "{}");
+  const fmt = document.getElementById("matchFormat").value;
+  if (t1.code && t2.code) {
+    document.getElementById("matchTitle").value = `${t1.code} vs ${t2.code} ${fmt}`;
+  }
+  updateAll();
+}
+
+function swapTeams() {
+  const s1 = document.getElementById("team1Select");
+  const s2 = document.getElementById("team2Select");
+  const tmpIdx = s1.selectedIndex;
+  s1.selectedIndex = s2.selectedIndex;
+  s2.selectedIndex = tmpIdx;
+
+  const c1N = document.getElementById("cap1Name").value;
+  const c1D = document.getElementById("cap1Dob").value;
+  const c1J = document.getElementById("cap1Jersey").value;
+
+  document.getElementById("cap1Name").value = document.getElementById("cap2Name").value;
+  document.getElementById("cap1Dob").value = document.getElementById("cap2Dob").value;
+  document.getElementById("cap1Jersey").value = document.getElementById("cap2Jersey").value;
+
+  document.getElementById("cap2Name").value = c1N;
+  document.getElementById("cap2Dob").value = c1D;
+  document.getElementById("cap2Jersey").value = c1J;
+
+  const title = document.getElementById("matchTitle").value;
+  if (title.includes(" vs ")) {
+    const parts = title.split(" vs ");
+    const rightParts = parts[1].split(" ");
+    const team2Code = rightParts.shift();
+    const rest = rightParts.join(" ");
+    document.getElementById("matchTitle").value = `${team2Code} vs ${parts[0]}${rest ? " " + rest : ""}`;
+  }
+  updateAll();
+}
+
+function toggleCustomPanel() {
+  document.getElementById("customPanel").classList.toggle("open");
+  renderSavedTeams();
+}
+
+function saveCustomTeam() {
+  const code = document.getElementById("custCode").value.trim().toUpperCase();
+  const cap = document.getElementById("custCap").value.trim();
+  const dob = document.getElementById("custDob").value;
+  const jersey = document.getElementById("custJersey").value.trim() || "0";
+
+  if (!code || !cap || !dob) {
+    showToast("அணி குறியீடு, கேப்டன் பெயர் மற்றும் DOB உள்ளிடவும்!");
+    return;
+  }
+
+  const newTeam = {
+    league: "CUSTOM",
+    code: code,
+    label: `⭐ ${code} - ${cap}`,
+    cap: cap,
+    dob: dob,
+    jersey: jersey
+  };
+
+  customTeams.unshift(newTeam);
+  localStorage.setItem("gtf_custom_teams", JSON.stringify(customTeams));
+  document.getElementById("custCode").value = "";
+  document.getElementById("custCap").value = "";
+  document.getElementById("custJersey").value = "";
+
+  populateTeamDropdowns();
+  renderSavedTeams();
+  showToast(`${code} அணி சேமிக்கப்பட்டது!`);
+}
+
+function deleteCustomTeam(idx) {
+  customTeams.splice(idx, 1);
+  localStorage.setItem("gtf_custom_teams", JSON.stringify(customTeams));
+  populateTeamDropdowns();
+  renderSavedTeams();
+}
+
+function renderSavedTeams() {
+  const box = document.getElementById("savedTeamsList");
+  if (!customTeams.length) {
+    box.innerHTML = `<div style="font-size:11px; color:#94a3b8; text-align:center;">சேமிக்கப்பட்ட அணிகள் இல்லை</div>`;
+    return;
+  }
+  box.innerHTML = customTeams.map((t, i) => `
+    <div class="saved-item">
+      <span><b>${t.code}</b> - ${t.cap} (#${t.jersey})</span>
+      <button class="del-btn" onclick="deleteCustomTeam(${i})">நீக்கு</button>
+    </div>
+  `).join("");
+}
+
+function handleScoreInput(el, idx, type) {
+  el.value = el.value.replace(/[^0-9]/g, "");
+  if (el.value.length >= 3) el.classList.add("three-digit");
+  else el.classList.remove("three-digit");
+
+  updateAll();
+
+  if (type === "rn" && el.value.length === 2) {
+    if (idx < 7) {
+      document.getElementById(`rn${idx + 1}`).focus();
+    } else {
+      document.getElementById("wt0").focus();
+    }
+  } else if (type === "wt" && el.value.length === 1) {
+    if (idx < 7) {
+      document.getElementById(`wt${idx + 1}`).focus();
+    }
+  }
+}
+
+function handleBackspace(e, idx, type) {
+  if (e.key === "Backspace" && e.target.value === "") {
+    if (type === "rn" && idx > 0) {
+      document.getElementById(`rn${idx - 1}`).focus();
+    } else if (type === "wt") {
+      if (idx > 0) document.getElementById(`wt${idx - 1}`).focus();
+      else document.getElementById("rn7").focus();
+    }
+  }
+}
+
+function clearScores() {
+  for (let i = 0; i < 8; i++) {
+    const r = document.getElementById(`rn${i}`);
+    const w = document.getElementById(`wt${i}`);
+    r.value = "";
+    w.value = "";
+    r.classList.remove("three-digit");
+  }
+  refreshLiveTime();
+}
+
+function renderStaticRow(id1, id2, arr1, arr2) {
+  document.getElementById(id1).innerHTML = arr1.map(v => `<div class="static-cell">${v}</div>`).join("");
+  document.getElementById(id2).innerHTML = arr2.map(v => `<div class="static-cell">${v}</div>`).join("");
+}
+
+function padCell(val, width) {
+  const s = String(val);
+  if (s.length >= width) return s;
+  const left = Math.floor((width - s.length) / 2);
+  const right = width - s.length - left;
+  return " ".repeat(left) + s + " ".repeat(right);
+}
+
+function updateAll() {
+  const mdDate = document.getElementById("matchDate").value;
+  const mdArr = getDob4Digits(mdDate);
+
+  const c1Name = document.getElementById("cap1Name").value || "Captain 1";
+  const c1Dob = document.getElementById("cap1Dob").value;
+  const c1Jer = document.getElementById("cap1Jersey").value || "0";
+  const c1Comp = getNameCompound(c1Name);
+  const c1DobTot = getDobTotal(c1Dob);
+  const c1Arr = getDob4Digits(c1Dob);
+
+  const c2Name = document.getElementById("cap2Name").value || "Captain 2";
+  const c2Dob = document.getElementById("cap2Dob").value;
+  const c2Jer = document.getElementById("cap2Jersey").value || "0";
+  const c2Comp = getNameCompound(c2Name);
+  const c2DobTot = getDobTotal(c2Dob);
+  const c2Arr = getDob4Digits(c2Dob);
+
+  document.getElementById("cap1Badge").textContent = `Name: ${c1Comp} | DOB: ${c1DobTot} | #${c1Jer}`;
+  document.getElementById("cap2Badge").textContent = `Name: ${c2Comp} | DOB: ${c2DobTot} | #${c2Jer}`;
+
+  const short1 = c1Name.trim().split(" ")[0].toUpperCase();
+  const short2 = c2Name.trim().split(" ")[0].toUpperCase();
+  document.getElementById("sbHead1").textContent = `${short1} (#${c1Jer})`;
+  document.getElementById("sbHead2").textContent = `${short2} (#${c2Jer})`;
+
+  const fmt = document.getElementById("matchFormat").value;
+  let ovArr = [6, 4, 5, 5];
+  if (fmt === "ODI") ovArr = [10, 15, 15, 10];
+  else if (fmt === "T10") ovArr = [3, 2, 3, 2];
+  else if (fmt === "HUNDRED") ovArr = [25, 25, 25, 25];
+
+  renderStaticRow("mdRow1", "mdRow2", mdArr, mdArr);
+  renderStaticRow("cdRow1", "cdRow2", c1Arr, c2Arr);
+  renderStaticRow("ovRow1", "ovRow2", ovArr, ovArr);
+
+  let r1Tot = 0, w1Tot = 0, r2Tot = 0, w2Tot = 0;
+  let rn1Vals = [], rn2Vals = [], wt1Vals = [], wt2Vals = [];
+
+  for (let i = 0; i < 4; i++) {
+    const rv = document.getElementById(`rn${i}`).value.trim();
+    const wv = document.getElementById(`wt${i}`).value.trim();
+    rn1Vals.push(rv === "" ? "--" : rv);
+    wt1Vals.push(wv === "" ? "-" : wv);
+    r1Tot += parseInt(rv || "0", 10);
+    w1Tot += parseInt(wv || "0", 10);
+  }
+
+  for (let i = 4; i < 8; i++) {
+    const rv = document.getElementById(`rn${i}`).value.trim();
+    const wv = document.getElementById(`wt${i}`).value.trim();
+    rn2Vals.push(rv === "" ? "--" : rv);
+    wt2Vals.push(wv === "" ? "-" : wv);
+    r2Tot += parseInt(rv || "0", 10);
+    w2Tot += parseInt(wv || "0", 10);
+  }
+
+  document.getElementById("tot1").textContent = `${r1Tot}-${w1Tot}`;
+  document.getElementById("tot2").textContent = `${r2Tot}-${w2Tot}`;
+
+  // Compact WhatsApp-safe Monospace Scorecard (<= 31 chars per line so it never wraps)
+  const title = (document.getElementById("matchTitle").value || "MATCH").trim();
+  const dateFmt = formatDateDisplay(mdDate);
+  const mdStr = mdArr.join(" ");
+
+  const line1 = `${title.padEnd(16, " ")} ${dateFmt}`;
+  const line2 = `${" ".repeat(18)}${mdStr}`;
+  const line3 = `${c1Name} - ${c1Comp}/${c1DobTot} | #${c1Jer}`;
+  const line4 = `${c2Name} - ${c2Comp}/${c2DobTot} | #${c2Jer}`;
+  const line5 = `${formatDateDisplay(c1Dob)} | ${formatDateDisplay(c2Dob)}`;
+  const line6 = `Time: ${liveTimeStr} (${liveTimeNum})`;
+
+  const fmt4 = (arr) => arr.map(x => padCell(x, 3)).join("");
+  const rowMD = `MD ${fmt4(mdArr)}|${fmt4(mdArr)}`;
+  const rowCD = `CD ${fmt4(c1Arr)}|${fmt4(c2Arr)}`;
+  const rowOV = `Ov ${fmt4(ovArr)}|${fmt4(ovArr)}`;
+  const rowRN = `Rn ${fmt4(rn1Vals)}|${fmt4(rn2Vals)}`;
+  const rowWT = `Wt ${fmt4(wt1Vals)}|${fmt4(wt2Vals)}`;
+
+  const totLeft = `${r1Tot} - ${w1Tot}`;
+  const totRight = `${r2Tot} - ${w2Tot}`;
+  const rowTOT = `   ${padCell(totLeft, 11)} | ${padCell(totRight, 11)}`;
+
+  const cardText = [
+    line1,
+    line2,
+    line3,
+    line4,
+    line5,
+    line6,
+    "",
+    rowMD,
+    rowCD,
+    "",
+    rowOV,
+    rowRN,
+    rowWT,
+    "",
+    rowTOT
+  ].join("\n");
+
+  document.getElementById("scorecardPreview").textContent = cardText;
+}
+
+function copyScorecard() {
+  const txt = document.getElementById("scorecardPreview").textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast("ஸ்கோர் கார்டு நகலெடுக்கப்பட்டது!");
+  });
+}
+
+function shareWhatsApp() {
+  const txt = document.getElementById("scorecardPreview").textContent;
+  const wrapped = "```\n" + txt + "\n```";
+  const url = `https://wa.me/?text=${encodeURIComponent(wrapped)}`;
+  window.open(url, "_blank");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+function switchTab(idx) {
+  document.querySelectorAll(".tab").forEach((el, i) => el.classList.toggle("active", i === idx));
+  document.querySelectorAll(".section").forEach((el, i) => el.classList.toggle("active", i === idx));
+}
+
+function calcIndividual() {
+  const name = document.getElementById("indName").value;
+  const dob = document.getElementById("indDob").value;
+  const comp = getNameCompound(name);
+  const birth = dob ? reduceSingle(dob.split("-")[2]) : 0;
+  const dest = reduceSingle(getDobTotal(dob));
+  document.getElementById("indResult").innerHTML = `
+    <div class="res-card"><div class="res-num">${comp}</div><div class="res-sub">Name No</div></div>
+    <div class="res-card"><div class="res-num">${reduceSingle(comp)}</div><div class="res-sub">Root No</div></div>
+    <div class="res-card"><div class="res-num">${birth}</div><div class="res-sub">Birth No</div></div>
+    <div class="res-card"><div class="res-num">${dest}</div><div class="res-sub">Destiny</div></div>
+  `;
+}
+
+function calcPair() {
+  const n1 = document.getElementById("p1Name").value || "Person 1";
+  const d1 = document.getElementById("p1Dob").value;
+  const n2 = document.getElementById("p2Name").value || "Person 2";
+  const d2 = document.getElementById("p2Dob").value;
+  document.getElementById("pairResult").innerHTML = `
+    <div><b>${n1}:</b> Name ${getNameCompound(n1)} (${reduceSingle(getNameCompound(n1))}) | DOB ${getDob4Digits(d1).join("-")}</div>
+    <div><b>${n2}:</b> Name ${getNameCompound(n2)} (${reduceSingle(getNameCompound(n2))}) | DOB ${getDob4Digits(d2).join("-")}</div>
+  `;
+}
+
+// Init
+populateTeamDropdowns();
+refreshLiveTime();
+calcIndividual();
+calcPair();
+</script>
+</body>
+</html>
